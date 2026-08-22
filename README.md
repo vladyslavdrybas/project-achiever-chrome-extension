@@ -1,31 +1,36 @@
 # Achiever Chrome Extension
 
-## About
-Pet project to help user track his achievements. Social network like.
-Features:
-* has own profile
-* add achievements
-* find others by achievements
-* achievements history
-* receive push notifications from backend and display random achievements
+Chrome MV3 client (branded **Motivator**) for the Achiever API.
 
-## DISCLAIMER
+## Description
 
-<span style="color:#EEDD82; font-weight: bold; font-size: 16px;">This project is a personal pet project created solely for educational and study purposes.</span>
+Sign-in popup, JWT in `chrome.storage`, Firebase Cloud Messaging, native Chrome notifications. Scheduling and profiles live on the website/API, not in this repo.
 
-The code provided in this repository is not intended for production or commercial use.
-Users are advised that the code may contain incomplete implementations, unoptimized features,
-or potential security vulnerabilities that have not been addressed.
+## Purpose
 
+Receive push from the Achiever API and show them as Chrome notifications. Educational pet project, not production-ready.
 
-<span style="color:#EEDD82; font-weight: bold; font-size: 16px;">Important Note:</span> Any use of this code for production, commercial, or any critical purpose is
-strictly discouraged. The author accepts no responsibility for any issues or damages arising
-from the use of this code outside of its intended study and learning scope.
+## Localhost
 
-By accessing or using any part of this project, you agree to use it solely for non-commercial,
-educational purposes and acknowledge that it is provided "as is" without any warranties or
-guarantees of functionality or safety.
+Needs Node.js, npm, and a running Achiever API.
 
-<span style="color:#EEDD82; font-weight: bold; font-size: 16px;">
-Thank you for understanding!
-</span>
+1. Set `Routes.host` in `src/artifacts/Route.ts` to your local API (e.g. `http://localhost:<port>`).
+2. `npm install`
+3. `npm run build` → output in `dist/`
+4. Chrome → `chrome://extensions` → Developer mode → **Load unpacked** → select `dist/`
+
+Rebuild after code changes and reload the extension.
+
+## Server
+
+This repo has no server process. For a non-local API:
+
+1. Set `Routes.host` to the production API URL.
+2. `npm install && npm run build`
+3. Load `dist/` unpacked, or zip `dist/` for the Chrome Web Store.
+
+FCM (Firebase) must already match the backend. Push will not work without a reachable API and valid Firebase config.
+
+## CI/CD
+
+None. No GitHub Actions or other pipelines in this repository.
